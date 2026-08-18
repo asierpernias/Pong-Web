@@ -1,5 +1,3 @@
-const { HTTPReceiver } = require("@slack/bolt");
-
 const d = document.getElementById('d');
 const bgCtx = d.getContext('2d');
 
@@ -19,7 +17,9 @@ function drawWaves(){
     const waveConfigs = [
         { amplitude: 60, frequency: 0.008, speed: 0.02, color: 'rgba(180, 100, 255, 0.5)', yOffset: 0.3 },
         { amplitude: 40, frequency: 0.012, speed: 0.015, color: 'rgba(120, 60, 255, 0.4)', yOffset: 0.5 },
-        { amplitude: 80, frequency: 0.006, speed: 0.025, color: 'rgba(220, 150, 255, 0.3)', yOffset: 0.7 }
+        { amplitude: 80, frequency: 0.006, speed: 0.025, color: 'rgba(220, 150, 255, 0.3)', yOffset: 0.7 },
+        { amplitude: 50, frequency: 0.01, speed: 0.018, color: 'rgba(255, 180, 255, 0.35)', yOffset: 0.1 },
+        { amplitude: 70, frequency: 0.005, speed: 0.03, color: 'rgba(160, 80, 220, 0.4)', yOffset: 0.9 }
     ];
 
     waveConfigs.forEach(wave =>{
@@ -95,7 +95,7 @@ document.addEventListener('keyup', (e) => {
 function resetBall(){
     ball.x = GAME_WIDTH / 2;
     ball.y = GAME_HEIGHT / 2;
-    ball.speedX = -ball.speedX;
+    ball.speedX = -Math.sign(ball.speedX) * BALL_SPEED;
     ball.speedY = BALL_SPEED * (Math.random() > 0.5 ? 1 : -1);
 }
 
@@ -135,7 +135,7 @@ function updateBall(){
         ball.y + ball.size >= player.y &&
         ball.y <= player.y + player.height
     ){
-        ball.speedX = Math.abs(ball.speedX);
+        ball.speedX = Math.abs(ball.speedX) * 1.05;
         const hitPos = (ball.y - player.y) / player.height;
         ball.speedY = (hitPos - 0.5) * 10;
     }
@@ -146,7 +146,7 @@ function updateBall(){
         ball.y + ball.size >= ai.y &&
         ball.y <= ai.y + ai.height
     ){
-        ball.speedX = -Math.abs(ball.speedX);
+        ball.speedX = -Math.abs(ball.speedX) * 1.05;
         const hitPos = (ball.y - ai.y) / ai.height;
         ball.speedY = (hitPos - 0.5) * 10;
     }
@@ -162,7 +162,7 @@ function updateBall(){
 }
 
 function drawGame(){
-    gameCtx.fillStyle = '#0e001c';
+    gameCtx.fillStyle = '#0e001c93';
     gameCtx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
     gameCtx.strokeStyle = 'rgba(251, 213, 233, 0.2)';

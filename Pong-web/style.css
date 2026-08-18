@@ -7,6 +7,20 @@
     height: 100vh;
 }
 
+#e{
+    width: 100%;
+    height: 100%;
+    display: block;
+
+}
+
+#b h1{
+    font-size: 2.5rem;
+    margin: 0;
+    transform: scaleX(1.4);
+    transform-origin: center;
+}
+
 body{
     margin: 0;
     background-color: #0a0014;
@@ -31,20 +45,20 @@ body{
     border-radius: 20px;
     padding: 5%;
     border: 1px solid #1b001f;
-    background-color: rgb(14, 0, 28);
+    background-color: rgba(14, 0, 28, 0.564);
     box-sizing: border-box;
 }
 
 #b{
     position: relative;
-    width: min(25vmin, 250px);
+    width: min(40vmin, 400px);
     height: auto;
     display: flex;
     min-height: 100px;
     border-radius: 20px;
-    padding: 5% 8%;
+    padding: 2% 4%;
     border: 1px solid #3a0a4a;
-    background-color: rgb(27, 0, 52);
+    background-color: rgba(27, 0, 52, 0.399);
     color: rgb(251, 213, 255);
     font-weight: 300;
     text-transform: uppercase;
