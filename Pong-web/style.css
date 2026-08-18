@@ -1,0 +1,26 @@
+#d{
+    position: fixed;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: 100vh;
+    height: 100vh;
+}
+
+#c{
+    width: 70vh;
+    height: 70vh;
+}
+
+#b{
+    width: 25vh;
+    height: 25vh;
+    border-radius: 20px;
+    padding: 5%;
+    border: 1px solid #1b001f;
+    background-color: rgb(27, 0, 52);
+    color: rgb(251, 213, 255);
+    font-weight: 300;
+    text-transform: uppercase;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
